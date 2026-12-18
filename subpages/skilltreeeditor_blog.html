@@ -3,161 +3,104 @@
 <div id="modal-main">
     <div class="project-head-section">
         <div class="project-title-section">
-            <h4>Future-Proofing Unity: Tools for Sustainable, Scalable Development</h4>
+            <h4>Future-proofing Unity: tools that scale with your project</h4>
         </div>
     </div>
 
     <div class="modal-writing">
-        <h5>Why Sustainable Tooling Matters in Unity Projects</h5>
+        <h5>Why tooling matters</h5>
         <p>
-            Game development can be chaotic, especially as deadlines approach and crunch time looms. There are many ways
-            to manage this chaos, some preventative, some reactive. Tooling is a key preventative measure that can help
-            keep projects on track and teams productive.
+            Game development gets messy, especially when a deadline is close and crunch starts creeping in. You can
+            deal with that mess in a few ways. Some of them stop problems happening and some just react to them once
+            they do. Tooling is one of the best ways to stop them, because it keeps a project on track and a team
+            productive.
         </p>
         <p>
-            Let's start by identifying common problems that arise in growing Unity projects :
-        </p>
-        <ul>
-            <li>Lengthy end-to-end processes</li>
-            <li>Difficulty finding related project files</li>
-            <li>Inconsistent assets and project setup</li>
-            <li>Unclear or unenforced guidelines</li>
-            <li>Wasting time searching through project files</li>
-        </ul>
-        <p>
-            Now that we've identified our problems, we can figure out our solutions :
+            Here are the problems I see most often as a Unity project grows:
         </p>
         <ul>
-            <li>Automate repetitive steps</li>
-            <li>Use a dedicated asset editor / finder</li>
-            <li>Create asset validators and fixers</li>
+            <li>Processes that take far too long from start to finish</li>
+            <li>Related files that are hard to track down</li>
+            <li>Assets and project setup that are inconsistent</li>
+            <li>Guidelines that are unclear, or that nobody enforces</li>
+            <li>Lots of time lost digging through the project folders</li>
         </ul>
         <p>
-            Just through breaking down problems and presenting simple solutions you can reduce the amount of error and
-            debt in your project and in turn dramatically improve the way your project scales.
-        </p>
-        <p>
-            Imagine you had thousands upon thousands of files, immediately there's an issue here; searching and finding
-            what you want becomes a problem in and of itself and creates friction between the actual important work
-            that needs to be done and simply navigating the project.
-        </p>
-        <p>
-            This is a core issue as it becomes a hindrance to every member of the team. As the project grows,
-            the things that were previously possible are simply not sustainable anymore.
-            This is why assistive tooling is vital to having a scalable and sustainable project, as it helps mitigate
-            one of the core struggles of a large project.
-        </p>
-
-        <h5>Principles for Scalable, Sustainable Unity Tooling</h5>
-        <p>
-            These principles will help you make the right decisions when planning tooling. They focus on assistive
-            tooling rather than content tooling as that already has a given purpose.
+            And here is roughly how I'd tackle them:
         </p>
         <ul>
-            <li>
-                <strong>A tool must solve a problem:</strong> Tools should serve a purpose, if it has no valid purpose
-                then it shouldn't be a thing; the last thing you want is to add additional technical debt to your
-                project.
-            </li>
-            <br>
-            <li>
-                <strong>Enable Quality and Efficiency:</strong> Tools should allow for faster iteration, higher quality
-                output, or the ability to handle more work. If a tool doesn't provide a clear benefit in one of these
-                areas, reconsider its value. Focus on measurable improvements to workflow or results.
-            </li>
-            <br>
-            <li>
-                <strong>Simplify Complex Content Pipelines:</strong> Good tools break down complicated processes into
-                manageable steps, making it easier for teams to collaborate and maintain consistency.
-            </li>
-            <br>
-            <li>
-                <strong>Reduce Interdisciplinary Dependencies:</strong> Tools should minimize bottlenecks between
-                disciplines, allowing artists, designers, and programmers to work simultaneously without wasteful
-                overlaps.
-            </li>
+            <li>Automate the repetitive steps</li>
+            <li>Use a dedicated asset editor or finder</li>
+            <li>Write asset validators and fixers</li>
         </ul>
-
-        <h5>Example : A texture validator and fixer</h5>
         <p>
-            Say your team has a rule that no texture should be larger than 2048px, as oversized textures quietly eat
-            memory and build size. Rather than hoping everyone remembers, we can turn it into a tool. Here a validator
-            lives in the right click menu of any texture, and a fixer is right next to it. This also follows the
-            principles above : it solves one problem, and it's found exactly where you'd look for it.
+            Just by breaking a problem down and giving it a simple solution, you cut down on mistakes and tech debt.
+            That makes a real difference to how well the project scales.
         </p>
-        <pre><code>using UnityEditor;
-using UnityEngine;
-
-// Place inside an "Editor" folder
-public static class TextureValidator
-{
-    const int MaxSize = 2048;
-
-    // Only show the menu items when a texture is selected
-    [MenuItem("Assets/Validate Texture", true)]
-    [MenuItem("Assets/Fix Texture Size", true)]
-    static bool IsTextureSelected() =&gt; Selection.activeObject is Texture2D;
-
-    [MenuItem("Assets/Validate Texture")]
-    static void Validate()
-    {
-        string path = AssetDatabase.GetAssetPath(Selection.activeObject);
-        var importer = (TextureImporter)AssetImporter.GetAtPath(path);
-
-        if (importer.maxTextureSize &gt; MaxSize)
-            Debug.LogWarning($"{path} exceeds {MaxSize}px", Selection.activeObject);
-        else
-            Debug.Log($"{path} is valid", Selection.activeObject);
-    }
-
-    [MenuItem("Assets/Fix Texture Size")]
-    static void Fix()
-    {
-        string path = AssetDatabase.GetAssetPath(Selection.activeObject);
-        var importer = (TextureImporter)AssetImporter.GetAtPath(path);
-
-        importer.maxTextureSize = MaxSize;
-        importer.SaveAndReimport();
-    }
-}</code></pre>
         <p>
-            Once that's trusted, you can go a step further and automate it with an <code>AssetPostprocessor</code>
-            so the rule is enforced the moment a texture is imported, with nobody needing to remember to run anything.
+            Picture a project with thousands and thousands of files. Finding the thing you want becomes a job in
+            itself, and it gets in the way of the work you actually need to do.
+        </p>
+        <p>
+            That slows down everyone on the team. As the project grows, things that used to be fine stop being
+            workable. This is why I think assistive tooling matters so much: it takes the edge off one of the biggest
+            headaches of a large project.
         </p>
 
-        <h5>Common Tooling Pitfalls and How to Avoid Them</h5>
+        <h5>Principles I try to follow</h5>
         <p>
-            It's easy for tooling to look like the key to success however as with everything it needs to be kept in
-            moderation. Below are some core pitfalls to look out for :
+            These help me decide what to build and what to leave alone. They're about assistive tooling rather than
+            content tooling, since content tools already have an obvious job.
         </p>
         <ul>
             <li>
-                <strong>Hard to find:</strong> It may be tempting to stick all your tools in one place, however tools
-                should be stored on a context basis. This means that the tool can always be found with the associated
-                asset or browser, for example a texture validator should be able to be opened via a right click context
-                menu for a texture, just like the example above.
+                <strong>A tool has to solve a problem.</strong> If it doesn't have a good reason to exist, don't make
+                it. The last thing you want is to add more tech debt to the project.
             </li>
-            <br>
             <li>
-                <strong>Fights the engine:</strong> A good tool shouldn't introduce new complexities to existing
-                workflows, the purpose of an assistive tool is to simplify the end to end pipeline, not to replace it.
+                <strong>It should make things better or faster.</strong> That might mean quicker iteration, better
+                results, or being able to get through more work. If a tool doesn't do any of those, ask whether it's
+                worth having, and try to measure the improvement if you can.
             </li>
-            <br>
             <li>
-                <strong>Having multiple jobs:</strong> Keep your tools sweet and simple, as soon as a tool expands past
-                its initial purpose it starts becoming its own project with its own maintenance, bugs and so on.
+                <strong>It should simplify complicated pipelines.</strong> Good tools break a big process into smaller
+                steps, which makes it easier for a team to work together and stay consistent.
             </li>
-            <br>
             <li>
-                <strong>Overly Complex:</strong> This goes by the general principle of "keep it simple", tooling still
-                requires its own maintenance and its own time-sink. Due to a project's dependency on its tooling, you
-                never want to be in a position where a tool's technical debt is halting the project.
+                <strong>It should cut down on people waiting for each other.</strong> Artists, designers and
+                programmers should be able to work at the same time without tripping over one another.
+            </li>
+        </ul>
+
+        <h5>Pitfalls to watch out for</h5>
+        <p>
+            Tooling can look like the answer to everything, but like most things it works best in moderation. These are
+            the traps I'd keep an eye on:
+        </p>
+        <ul>
+            <li>
+                <strong>Hard to find.</strong> It's tempting to put every tool in one place, but they're better placed
+                where you'd actually need them. A texture validator, for example, should be in the right-click menu of
+                a texture.
+            </li>
+            <li>
+                <strong>Fighting the engine.</strong> A good tool shouldn't add new complexity to the way people
+                already work. It's there to make the pipeline simpler, not to replace it.
+            </li>
+            <li>
+                <strong>Doing too many jobs.</strong> Keep tools small and simple. Once one grows past what it was made
+                for, it turns into its own project with its own maintenance and its own bugs.
+            </li>
+            <li>
+                <strong>Being too complicated.</strong> Keep it simple. Tools need maintenance and take time too, and
+                the project depends on them, so you never want a tool's tech debt to be the thing holding everything
+                up.
             </li>
         </ul>
         <p>
-            By avoiding these pitfalls, you should be able to plan out hassle-free tooling that allows a project
-            to scale in a healthy manner. Make sure you are always paying attention to your tooling's place in your
-            project as it serves to assist, not to hinder.
+            Avoid those and you should end up with tooling that doesn't get in the way and lets the project grow in a
+            healthy way. Always keep an eye on where a tool sits in the project. It's there to help, not to get in the
+            way.
         </p>
     </div>
 </div>

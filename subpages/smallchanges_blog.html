@@ -8,117 +8,63 @@
     </div>
 
     <div class="modal-writing">
-        <h5>What is the purpose of this guide ?</h5>
+        <h5>What this guide is for</h5>
         <p>
-            This serves to be a place to refer to concepts that you are already familiar with, this will most likely not
-            provide enough substance to teach you the topic as they are inherently complex.
-            However its purpose is to nail down the core practical use cases and how to use them. The user still needs
-            to know when to use them.
+            This is somewhere to come back to for concepts you already know a bit about. It won't teach you the topics
+            from scratch, because they're complicated. What it does is pin down the practical use cases and how to use
+            them. You still need to know when to use them.
         </p>
 
-        <h5>Cache lines and cache misses, the hidden losses and how data oriented design can save you</h5>
+        <h5>Cache lines and cache misses</h5>
         <p>
-            CPUs don't fetch one piece of data at a time, they grab a block called a <strong>cache line</strong>
-            (typically 64 bytes).
-            This is important as fetching a cache line takes time, therefore we need to maximise the amount of useful
-            data we get from each fetch in order to minimise the time we spend waiting on memory.
+            A CPU doesn't fetch one piece of data at a time. It grabs a whole block called a
+            <strong>cache line</strong>, usually 64 bytes. Fetching a cache line takes time, so we want as much useful
+            data as possible in every fetch, to cut down on how long we spend waiting.
         </p>
         <p>
-            This is commonly an issue when you're iterating over data that is not contiguous in memory. If your data is
-            fragmented, in a worst case scenario you could be hitting a cache miss on every single element.
+            It usually becomes a problem when you're looping over data that isn't next to each other in memory. If your
+            data is scattered, then in the worst case you could be missing the cache on every single line.
         </p>
 
-        <h5>So what should I do to reduce cache misses ?</h5>
+        <p><strong>So what can I do about it?</strong></p>
         <ul>
-            <li>Store data in blocks of contiguous memory; opt for arrays where you can</li>
-            <li>Use a struct of arrays as a go-to when dealing with frequently accessed data</li>
-            <li>Pre-allocate memory where possible to avoid repeated allocations</li>
-            <li>Iterate over data in the order it's stored to maximise cache line usage</li>
+            <li>Keep data in blocks of contiguous memory, and use arrays where you can</li>
+            <li>Make a struct of arrays your go-to for data you access a lot</li>
+            <li>Pre-allocate memory where possible so you avoid repeated allocations</li>
+            <li>Go through data in the order it's stored so you make the most of each cache line</li>
         </ul>
 
-        <h5>Example : Moving thousands of enemies</h5>
         <p>
-            Imagine we have a game with thousands of enemies, each one moving in a distinct and unique direction. For
-            the sake of this example we'll assume a transform is just a vector (12 bytes) for position.
+            Here's an example. Imagine a game with thousands of enemies, each one moving in its own direction. To keep
+            it simple, say a transform is just a position vector of 12 bytes.
         </p>
 
-        <p><strong>Bad Example</strong></p>
+        <p><strong>Bad example</strong></p>
         <pre><code>TLinkedList&lt;Enemy&gt;&amp; enemies = GetEnemies();
 for (auto&amp; enemy : enemies)
 {
     enemy.GetTransform() += GetRandomOffset();
 }</code></pre>
         <p>
-            Here we're looping over a linked list of enemies. Each node in a linked list is allocated separately in
-            memory (heap allocation), therefore even though "Transform" is only 12 bytes, the CPU has to jump around
-            memory to access each one.
-            This means almost every iteration can cause a cache miss, because the data isn't stored contiguously.
-            The problem isn't the size of the data, it's the scattered layout that slows down the CPU.
+            Here we're looping over a linked list of enemies. Every node in a linked list is allocated separately on
+            the heap, so even though a transform is only 12 bytes, the CPU has to jump around memory to reach each one.
+            Nearly every iteration can end up as a cache miss because the data isn't stored together. The problem
+            isn't how big the data is, it's that it's scattered around, and that's what slows the CPU down.
         </p>
 
-        <p><strong>Good Example</strong></p>
+        <p><strong>Good example</strong></p>
         <pre><code>EnemySystem&amp; enemySystem = GetEnemySystem();
 for (uint32 i = 0; i &lt; enemySystem.transforms.size(); ++i)
 {
     enemySystem.transforms[i] += GetRandomOffset();
 }</code></pre>
         <p>
-            In this example, we're using an array (specifically a dynamic contiguous array) of transforms instead of a
-            linked list.
-            As the transforms are all stored next to each other in memory, the CPU can load an entire cache line
-            at once. A 64 byte cache line fits around 5 of our 12 byte transforms, so one fetch now serves five
-            iterations instead of one. Iterating over the array like this is much faster than jumping from node to
-            node in a linked list, even though the data we're iterating over is the same.
+            This time the transforms live in an array, a dynamic contiguous one, instead of a linked list. They sit
+            right next to each other in memory, so the CPU can load a whole cache line in one go. That means several
+            transforms come in together and you get fewer cache misses. Going through an array like this is much
+            faster than hopping from node to node, even though the data is exactly the same.
         </p>
 
-        <h5>Example : Array of structs vs struct of arrays</h5>
-        <p>
-            Arrays alone don't solve everything. If each enemy is a big struct, looping over just one field still
-            drags the rest of the struct through the cache with it.
-        </p>
-
-        <p><strong>Array of Structs</strong></p>
-        <pre><code>struct Enemy
-{
-    Vector3 position;   // 12 bytes
-    Vector3 velocity;   // 12 bytes
-    float   health;     // 4 bytes
-    uint32  aiState;    // 4 bytes
-    char    name[32];   // 32 bytes
-};
-
-std::vector&lt;Enemy&gt; enemies;
-
-for (Enemy&amp; e : enemies)
-{
-    e.position += e.velocity * dt;
-}</code></pre>
-        <p>
-            Each enemy is 64 bytes, but the loop only needs 24 of them (position and velocity). The other 40 bytes
-            are loaded into the cache and never touched, so well over half of every cache line is wasted.
-        </p>
-
-        <p><strong>Struct of Arrays</strong></p>
-        <pre><code>struct Enemies
-{
-    std::vector&lt;Vector3&gt; positions;
-    std::vector&lt;Vector3&gt; velocities;
-    std::vector&lt;float&gt;   healths;
-    std::vector&lt;uint32&gt;  aiStates;
-    std::vector&lt;std::string&gt; names;
-};
-
-for (size_t i = 0; i &lt; enemies.positions.size(); ++i)
-{
-    enemies.positions[i] += enemies.velocities[i] * dt;
-}</code></pre>
-        <p>
-            Now the loop only ever touches the two arrays it needs, and every byte fetched is a byte used. The data
-            we don't need right now (health, names, AI state) stays out of the way until something actually asks for
-            it. As always, measure first; if you mostly access whole enemies at once, an array of structs can be the
-            better layout.
-        </p>
-
-        <h5>More Coming soon...</h5>
+        <h5>More coming soon...</h5>
     </div>
 </div>
