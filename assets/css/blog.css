@@ -52,7 +52,7 @@ h5 {
 }
 
 
-#blog-img {
+.blog-img {
     display: block;
     width: 20%;
     max-width: 200px;

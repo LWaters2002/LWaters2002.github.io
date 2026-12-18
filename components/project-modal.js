@@ -14,14 +14,14 @@ class ProjectModal extends HTMLElement {
         this.updateInnerHTML();
 
         document.body.style.overflow = 'hidden'; // Disable scroll overflow
-        history.pushState({}, '', `#${projectId}`);
-        modal.classList.add('active');
+        if (window.location.hash !== `#${projectId}`) history.pushState({}, '', `#${projectId}`);
+        this.querySelector('#modal').classList.add('active');
     }
 
     closeModal() {
         console.log(`closing current modal : ${this.currentProjectID}`)
-        modal.classList.remove('active');
-        history.replaceState(null, '', ' ');
+        this.querySelector('#modal')?.classList.remove('active');
+        if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
         document.body.style.overflow = 'auto'; // Re-enable scrolling
     }
 

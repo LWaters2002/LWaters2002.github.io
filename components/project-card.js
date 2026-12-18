@@ -29,13 +29,13 @@ class ProjectCard extends HTMLElement {
     });
 
     const title = this.getAttribute('title') || 'Project Title';
-    const image = this.getAttribute('image') || 'images/pic02.jpg';
+    const image = this.getAttribute('image') || 'images/questionmark.jpeg';
     const description = this.getAttribute('description') || 'Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam. ';
-    const tagsAttr = this.getAttribute('tags');
-    this.tags = tagsAttr.split(',').map(tag => tag.trim().replace(' ', '-').toLowerCase());
+    const tagsAttr = this.getAttribute('tags') || '';
+    this.tags = tagsAttr.split(',').map(tag => tag.trim().replaceAll(' ', '-').toLowerCase());
     const tagsHtml = tagsAttr ?
       `${tagsAttr.split(',').map(tag =>
-        `<sl-badge id="${tag.trim().replace(' ', '-').toLowerCase()}"class="tags">${tag.trim()}</sl-badge>`).join(' ')}` : '';
+        `<sl-badge id="${tag.trim().replaceAll(' ', '-').toLowerCase()}" class="tags">${tag.trim()}</sl-badge>`).join(' ')}` : '';
 
     const extraButton = this.getAttribute('extra-button') || '';
     const projectID = this.getAttribute('project-id') || '';
@@ -67,7 +67,7 @@ class ProjectCard extends HTMLElement {
             </div>
 
             <div class="image fit"
-              ><img src=${image} alt=""
+              ><img src="${image}" alt="${title}"
             /></div>
             <p>
               ${description}

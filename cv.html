@@ -2,9 +2,9 @@
 <html>
 
 <head>
-  <title>Liam Water's Portfolio</title>
+  <title>Liam Waters' Portfolio</title>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="assets/css/main.css" />
   <link rel="stylesheet" href="assets/css/project-card.css" />
   <link rel="stylesheet" href="assets/css/project-modal.css" />
@@ -22,7 +22,7 @@
     src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/components/carousel/carousel.js"></script>
   <script type="module"
     src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/components/carousel-item/carousel-item.js"></script>
-  <script type="module" src="/components/project-components.js" defer></script>
+  <script type="module" src="components/project-components.js" defer></script>
 
   <link rel="stylesheet" href="assets/css/extra.css" />
 </head>
@@ -41,25 +41,24 @@
         <li class="active"><a href="cv.html">CV</a></li>
       </ul>
       <ul class="icons">
-        <li><a href="#" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-        <li><a href="#" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
+        <sl-include src="html_includes/social-links.html"></sl-include>
       </ul>
     </nav>
 
     <!-- Main -->
     <div id="main" class="main-index">
       <section>
-		<embed src="/subpages/cv.pdf" type="application/pdf" width="100%" height="auto" style="aspect-ratio: 1/1.4;">
+		<embed src="subpages/cv.pdf" type="application/pdf" width="100%" height="auto" style="aspect-ratio: 1/1.4;">
       </section>
     </div>
 
     <!-- Footer -->
     <footer id="footer">
       <section>
-        <sl-include src="/html_includes/post.html"></sl-include>
+        <sl-include src="html_includes/post.html"></sl-include>
       </section>
       <section>
-        <sl-include src="/html_includes/contact.html"></sl-include>
+        <sl-include src="html_includes/contact.html"></sl-include>
       </section>
     </footer>
   </div>

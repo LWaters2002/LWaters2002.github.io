@@ -41,7 +41,7 @@ project-card {
 
     width: 100%;
     border-radius: 12px;
-    box-shadow: 2 4px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     padding: 1rem;
 
     border-color: rgb(0, 0, 0);
@@ -76,7 +76,7 @@ project-card.hidden {
     display: flex;
     font-size: SMALL;
     flex-wrap: wrap;
-    overflow-x: scroll;
+    overflow-x: auto;
 }
 
 #read-more-box {

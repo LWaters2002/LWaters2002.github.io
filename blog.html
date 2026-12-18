@@ -2,9 +2,9 @@
 <html>
 
 <head>
-	<title>Liam Water's Blogs</title>
+	<title>Liam Waters' Blogs</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<link rel="stylesheet" href="assets/css/main.css" />
 	<link rel="stylesheet" href="assets/css/blog.css" />
 	<link rel="stylesheet" href="assets/css/project-card.css" />
@@ -23,7 +23,7 @@
 		src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/components/carousel/carousel.js"></script>
 	<script type="module"
 		src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/components/carousel-item/carousel-item.js"></script>
-	<script type="module" src="/components/project-components.js" defer></script>
+	<script type="module" src="components/project-components.js" defer></script>
 
 	<link rel="stylesheet" href="assets/css/extra.css" />
 
@@ -44,7 +44,7 @@
 				<li><a href="cv.html">CV</a></li>
 			</ul>
 			<ul class="icons">
-				<sl-include src="/html_includes/social-links.html"></sl-include>
+				<sl-include src="html_includes/social-links.html"></sl-include>
 			</ul>
 		</nav>
 
@@ -58,10 +58,10 @@
 				<div class="blog-container">
 					<div class="blog-overview-container">
 						<div class="blog-overview">
-							<img src="/images/hammer.png" id="blog-img" alt="">
-							<div class="blog-desc">
+							<img src="images/hammer.png" class="blog-img" alt="">
+							<div>
 								<h3>Tools for sustainable and scalable development</h3>
-								<p> A short guide on how to make the most of tooling for your projects</p>
+								<p class="blog-desc"> A short guide on how to make the most of tooling for your projects</p>
 							</div>
 							<button class="blog-open-button" blogID="skilltreeeditor_blog">
 								Open Full Article
@@ -69,7 +69,7 @@
 						</div>
 
 						<div class="blog-overview">
-							<img src="/images/controller.png" id="blog-img" alt="">
+							<img src="images/controller.png" class="blog-img" alt="">
 							<div>
 								<h3>How gamification can be a powerful learning tool</h3>
 								<p class="blog-desc"> This blog covers some helpful resources that are great at helping you learn
@@ -81,7 +81,7 @@
 						</div>
 
 						<div class="blog-overview">
-							<img src="/images/binary.png" id="blog-img" alt="">
+							<img src="images/binary.png" class="blog-img" alt="">
 							<div>
 								<h3>Quick low level reference guide</h3>
 								<p class="blog-desc"> A quick introduction to Caches, Structs of Arrays and data alignment
@@ -91,18 +91,21 @@
 								Open Full Article
 							</button>
 						</div>
+					</div>
+				</div>
 			</section>
-
-			<!-- Footer -->
-			<footer id="footer">
-				<section>
-					<sl-include src="/html_includes/post.html"></sl-include>
-				</section>
-				<section>
-					<sl-include src="/html_includes/contact.html"></sl-include>
-				</section>
-			</footer>
 		</div>
+
+		<!-- Footer -->
+		<footer id="footer">
+			<section>
+				<sl-include src="html_includes/post.html"></sl-include>
+			</section>
+			<section>
+				<sl-include src="html_includes/contact.html"></sl-include>
+			</section>
+		</footer>
+	</div>
 
 		<!-- Scripts -->
 		<script src="assets/js/jquery.min.js"></script>

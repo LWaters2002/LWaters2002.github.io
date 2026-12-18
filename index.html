@@ -2,9 +2,9 @@
 <html>
 
 <head>
-  <title>Liam Water's Portfolio</title>
+  <title>Liam Waters' Portfolio</title>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="assets/css/main.css" />
   <link rel="stylesheet" href="assets/css/project-card.css" />
   <link rel="stylesheet" href="assets/css/project-modal.css" />
@@ -22,7 +22,7 @@
     src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/components/carousel/carousel.js"></script>
   <script type="module"
     src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.20.1/cdn/components/carousel-item/carousel-item.js"></script>
-  <script type="module" src="/components/project-components.js" defer></script>
+  <script type="module" src="components/project-components.js" defer></script>
 
   <link rel="stylesheet" href="assets/css/extra.css" />
 
@@ -43,7 +43,7 @@
         <li><a href="cv.html">CV</a></li>
       </ul>
       <ul class="icons">
-        <sl-include src="/html_includes/social-links.html"></sl-include>
+        <sl-include src="html_includes/social-links.html"></sl-include>
       </ul>
     </nav>
 
@@ -62,16 +62,16 @@
 
       <section>
         <div class="about-me">
-          <img src="images/me.jpg" alt="" id="about-me-icon">
+          <img src="images/me.jpg" alt="Liam" id="about-me-icon">
           <div class="about-me-text">
             <h4>Hey, I'm Liam!</h4>
             <p>I'm a gameplay and tooling engineer!
               <br><br>
-              I'm extremely passionate across the discplines that make up the game pipeline
+              I'm extremely passionate across the disciplines that make up the game pipeline
               and I find myself to be quite the tech head wanting to dive
               into any new technology or feature available to me!
               <br><br>
-              outside of work I have a love of birds and nature,
+              Outside of work I have a love of birds and nature,
               where I find myself going on hikes or visiting the local parks
               and when I can get some time I also enjoy playing my guitar.
             </p>
@@ -116,7 +116,7 @@
         <project-card title="Monster Ranger" tags="Unity, Gameplay Programming, AI, Solo"
           description="University indie development project to produce a vertical slice of a game, here I was inspired by monster hunter but with a twist
           , where you have to heal the monster instead of hunt it. This creates an interesting dynamic due to the creature getting stronger as the fight goes on in an intuitive way.
-          during this project I tackled the fool end-to-end process from sculpting, animating, texturing and programming all combat and survival behaviours" image="images/monsteranger.jpg"
+          during this project I tackled the full end-to-end process from sculpting, animating, texturing and programming all combat and survival behaviours" image="images/monsteranger.jpg"
           project-id="monsterranger"></project-card>
 
         <project-card title="Totally normal farming game" tags="Unreal Engine, Gameplay Programming, AI"
@@ -131,9 +131,11 @@
                Designed to be intuitive for designers while robust enough for production-level systems.
           " image="images/skilltreecover.jpeg" extra-button="Read More" project-id="skilltree"></project-card>
 
-        <project-card title="AI Utility AutoBattler" tags="Unity, AI, Solo" description="Utility AI more fill out lol
-               Designed to be intuitive for designers while robust enough for production-level systems.
-          " image="images/autobattler.jpg" project-id="skilltree"></project-card>
+        <project-card title="AI Utility AutoBattler" tags="Unity, AI, Solo"
+          description="A solo Unity prototype of an auto battler where every unit decides what to do for itself using Utility AI.
+             Each possible action, such as attacking, moving into position or retreating, is scored against the current state of the battle and the highest scoring action wins.
+             This gives units flexible, readable behaviour without hand-built state machines, and lets designers tune how they act through data instead of code."
+          image="images/autobattler.jpg" project-id="autobattler"></project-card>
         <!-- 
         <project-card title="Prototypes" tags="Unity, Unreal Engine, Solo, Multiplayer, Gameplay Programming"
           description="Sometimes things don't make it to the end of the finish line and that's okay.
@@ -144,17 +146,17 @@
       </section>
 
       <section>
-        <sl-include src="./html_includes/career-timeline.html"></sl-include>
+        <sl-include src="html_includes/career-timeline.html"></sl-include>
       </section>
     </div>
 
     <!-- Footer -->
     <footer id="footer">
       <section>
-        <sl-include src="/html_includes/post.html"></sl-include>
+        <sl-include src="html_includes/post.html"></sl-include>
       </section>
       <section>
-        <sl-include src="/html_includes/contact.html"></sl-include>
+        <sl-include src="html_includes/contact.html"></sl-include>
       </section>
     </footer>
   </div>

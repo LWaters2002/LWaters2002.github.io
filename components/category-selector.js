@@ -4,11 +4,11 @@ class CategorySelector extends HTMLElement {
     constructor() {
         super();
 
-        const categoryAttr = this.getAttribute('categories');
+        const categoryAttr = this.getAttribute('categories') || '';
         this.categories = categoryAttr.split(',').map(category => category.trim());
         const categoriesHtml = 
         categoryAttr ? 
-        `${categoryAttr.split(',').map(category => `<button id="${category.trim().replace(' ','-').toLowerCase()}"class="category-button">${category.trim()}</button>`).join(' ')}` 
+        `${categoryAttr.split(',').map(category => `<button id="${category.trim().replaceAll(' ','-').toLowerCase()}" class="category-button">${category.trim()}</button>`).join(' ')}` 
         : '';
 
         this.innerHTML = `
