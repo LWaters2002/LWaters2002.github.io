@@ -50,8 +50,8 @@ class ProjectCard extends HTMLElement {
       extraButtonHtml =
         `
       <div id="read-more-box">
-      <a class="read-more-button" href="#${projectID}" target="_blank"> ${extraButton} </a>
-      <button class="read-more-button" id="quickview"> ${quickviewSymbol} </button>
+      <a class="read-more-button" href="#${projectID}"> ${extraButton} </a>
+      <button class="read-more-button" id="quickview" aria-label="Quick view ${title}"> ${quickviewSymbol} </button>
       </div>
       `;
     }
@@ -84,7 +84,6 @@ class ProjectCard extends HTMLElement {
     document.addEventListener('DOMContentLoaded', () => {
       this.querySelector('#quickview')?.addEventListener('click', event =>{
         history.pushState({ id: projectID }, '', `#${projectID}`);
-        console.log(`pushed history state ${projectID}`);
             this.dispatchEvent(new CustomEvent('open-project-modal', {
                 detail: { projectId : projectID },
                 bubbles: true,

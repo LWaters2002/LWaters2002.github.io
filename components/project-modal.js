@@ -1,6 +1,7 @@
 class ProjectModal extends HTMLElement {
 
     currentProjectID = '';
+    previouslyFocused = null;
 
     constructor() {
         super();
@@ -16,13 +17,16 @@ class ProjectModal extends HTMLElement {
         document.body.style.overflow = 'hidden'; // Disable scroll overflow
         if (window.location.hash !== `#${projectId}`) history.pushState({}, '', `#${projectId}`);
         this.querySelector('#modal').classList.add('active');
+        this.previouslyFocused = document.activeElement;
+        this.querySelector('.close-modal').focus();
     }
 
     closeModal() {
-        console.log(`closing current modal : ${this.currentProjectID}`)
         this.querySelector('#modal')?.classList.remove('active');
         if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
         document.body.style.overflow = 'auto'; // Re-enable scrolling
+        this.previouslyFocused?.focus?.();
+        this.previouslyFocused = null;
     }
 
     updateInnerHTML() {
@@ -30,12 +34,10 @@ class ProjectModal extends HTMLElement {
         const modalContent = this.currentProjectID == "" ? '' :
             `<sl-include src="subpages/${this.currentProjectID}.html"></sl-include>`;
 
-        console.log(`loading modal content page : ${this.currentProjectID}`);
-
         this.innerHTML = `
-            <div class="modal-overlay" id="modal">
+            <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-label="Project details">
                 <div class="modal-content">
-                    <button class="close-modal">&times;</button>
+                    <button class="close-modal" aria-label="Close project details">&times;</button>
                         <div class="modal-body">
                         ${modalContent}
                             <!-- Content will be injected here via JavaScript -->
@@ -55,10 +57,15 @@ class ProjectModal extends HTMLElement {
 
         const self = this;
 
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && self.querySelector('#modal')?.classList.contains('active')) {
+                self.closeModal();
+            }
+        });
+
         // Handle back/forward navigation
         window.addEventListener('popstate', () => {
             const projectId = window.location.hash.substring(1);
-            console.log(`project id : ${projectId}"`);
             if (projectId) self.openModal(projectId);
             else self.closeModal();
         });

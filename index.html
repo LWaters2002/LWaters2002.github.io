@@ -1,9 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <title>Liam Waters' Portfolio</title>
   <meta charset="utf-8" />
+  <meta name="description" content="Portfolio of Liam Waters, a gameplay and tooling engineer who has shipped Le Mans Ultimate and PowerWash Simulator 2." />
+  <meta property="og:title" content="Liam Waters' Portfolio" />
+  <meta property="og:description" content="Gameplay and tooling engineer: Unreal, Unity, multiplayer, UI and tools." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.liamwaters.org/" />
+  <meta property="og:image" content="https://www.liamwaters.org/images/me.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23222'/%3E%3Ctext x='50' y='68' font-size='56' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3ELW%3C/text%3E%3C/svg%3E" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="assets/css/main.css" />
   <link rel="stylesheet" href="assets/css/project-card.css" />
@@ -52,10 +60,10 @@
       <!-- Posts -->
       <section>
         <div class="about-me">
-          <img src="images/me.jpg" alt="Liam" id="about-me-icon">
+          <img src="images/me.jpg" alt="Portrait of Liam Waters" id="about-me-icon">
           <div class="about-me-text">
             <h4>Hey, I'm Liam!</h4>
-            <p>I'm a gameplay and tooling engineer!
+            <p>I'm a gameplay and tooling engineer who has shipped Le Mans Ultimate and PowerWash Simulator 2.
               <br><br>
               I'm extremely passionate across the disciplines that make up the game pipeline
               and I find myself to be quite the tech head wanting to dive
@@ -65,6 +73,10 @@
               where I find myself going on hikes or visiting the local parks
               and when I can get some time I also enjoy playing my guitar.
             </p>
+            <ul class="actions">
+              <li><a href="cv.html" class="button primary">View my CV</a></li>
+              <li><a href="mailto:liamwaters15@gmail.com" class="button">Get in touch</a></li>
+            </ul>
           </div>
         </div>
       </section>
@@ -84,46 +96,31 @@
 
       <section class="posts">
         <project-card title="Wardogs"
-          tags="Unreal Engine, Gameplay Programming, Tooling, Multiplayer, UI" description="In this project, I collaborated with a specialized team of programmers to develop a major feature, 
-            taking ownership of several key subsections across both gameplay and tooling. 
-            The work involved significant networking and performance considerations, 
-            leveraging low-level principles such as data-oriented design and memory management."
+          tags="Unreal Engine, Gameplay Programming, Tooling, Multiplayer, UI" description="Co-developed a major feature with a specialist team of programmers, owning several key subsystems across gameplay and tooling. The work involved heavy networking and performance considerations, using data-oriented design and careful memory management."
           image="images/wardogs.jpg" project-id="aaa-fps"></project-card>
 
         <project-card title="Le Mans Ultimate" tags="Gameplay Programming, Tooling, UI"
-          description="I played a key role in converting the UI of this official FIA World Endurance Championship racing simulation to Coherent Gameface, helping modernise how the game's interface is built. I also drove improvements to the build pipeline and led optimisation work, helping the game run smoother and ship more reliably."
+          description="Played a key role in converting the UI of this official FIA World Endurance Championship simulation to Coherent Gameface, modernising how its interface is built. I also drove build pipeline improvements and led optimisation work, helping the game run smoother and ship more reliably."
           image="images/lemansultimate.jpg" project-id="lemansultimate"></project-card>
 
         <project-card title="PowerWash Simulator 2"
           tags="Unity, Gameplay Programming, Bug-Fixing, Multiplayer, Console"
-          description="I contributed as a core member of a small team to develop a simulation title for console.
-             My role involved bug-fixing and console development, where I've covered the full breadth of the development cycle. 
-             This included platform specific development (EOS, PS5, Xbox), performance optimisation and multiplayer networking. " image="images/pws2_splash.jpg"
+          description="Core member of a small team building a console simulation title. I handled bug-fixing and console development across the full development cycle, including platform-specific work (EOS, PS5, Xbox), performance optimisation and multiplayer networking." image="images/pws2_splash.jpg"
           project-id="simulation-title"></project-card>
 
         <project-card nda="true" title="AAA Survival Horror" tags="Unreal Engine, Gameplay Programming, Multiplayer, UI"
-          description="I Contributed to feature development and debugging as part of a multidisciplinary team, 
-             helping design and implement core gameplay elements. 
-            Responsibilities included end-to-end development from initial design through implementation and testing as well as focused work on specific components."
+          description="Contributed to feature development and debugging in a multidisciplinary team, designing and implementing core gameplay elements from initial design through to testing, plus focused work on specific components."
           project-id="aaa-survival-horror"></project-card>
 
         <project-card title="Monster Ranger" tags="Unity, Gameplay Programming, AI, Solo"
-          description="University indie development project to produce a vertical slice of a game, here I was inspired by monster hunter but with a twist
-          , where you have to heal the monster instead of hunt it. This creates an interesting dynamic due to the creature getting stronger as the fight goes on in an intuitive way.
-          during this project I tackled the full end-to-end process from sculpting, animating, texturing and programming all combat and survival behaviours" image="images/monsteranger.jpg"
+          description="A university vertical slice inspired by Monster Hunter, with a twist: you heal the monster instead of hunting it, and it grows stronger as the fight goes on. I handled the full pipeline solo: sculpting, animating, texturing and programming all combat and survival behaviours." image="images/monsteranger.jpg"
           project-id="monsterranger"></project-card>
 
         <project-card title="Totally normal farming game" tags="Unreal Engine, Gameplay Programming, AI"
-          description="A vertical slice completed in 3 weeks, showcasing a farming game with a twist.
-             For this project I was the technical lead, overseeing the core development of the game,
-             I implemented the core gameplay mechanics, including farming, crafting, and resource management and tower defence mechanics." image="images/farminggame.jpeg" extra-button="Read More"
+          description="A farming game with a twist, built as a vertical slice in 3 weeks. As technical lead I oversaw core development and implemented the main mechanics: farming, crafting, resource management and tower defence." image="images/farminggame.jpeg" extra-button="Read More"
           project-id="farminggame"></project-card>
 
-        <project-card title="Skill Tree Editor Plugin" tags="Unity, Tooling, Solo" description="A modular, node-based editor extension for Unity designed to streamline the creation of complex skill trees.
-             Features include real-time visual editing, dynamic branching logic, and data-driven configuration. Built for extensibility,
-              it integrates cleanly with Unity’s serialization system.
-               Designed to be intuitive for designers while robust enough for production-level systems.
-          " image="images/skilltreecover.jpeg" extra-button="Read More" project-id="skilltree"></project-card>
+        <project-card title="Skill Tree Editor Plugin" tags="Unity, Tooling, Solo" description="A modular, node-based Unity editor extension for building complex skill trees. It offers real-time visual editing, dynamic branching logic and data-driven configuration, and integrates cleanly with Unity's serialization. Intuitive for designers, robust enough for production." image="images/skilltreecover.jpeg" extra-button="Read More" project-id="skilltree"></project-card>
 
         <project-card title="AI Utility AutoBattler" tags="Unity, AI, Solo"
           description="A solo Unity prototype of an auto battler where every unit decides what to do for itself using Utility AI.
@@ -139,19 +136,19 @@
 
       </section>
 
+      <section>
+        <sl-include src="html_includes/career-timeline.html"></sl-include>
+      </section>
+
       <section class="showreel-section">
-        <p class="showreel-note">Please note: this showreel is outdated and doesn't include my most recent work.</p>
+        <p class="showreel-note">Showreel (outdated: it doesn't include my most recent work).</p>
         <div class="showreel-container">
           <iframe class="showreel-video" width="560" height="315"
-            src="https://www.youtube.com/embed/yL8fu-rWbso?rel=0&loop=1&controls=0&autoplay=1&mute=1&controls=0"
-            title="YouTube video player" frameborder="0"
+            src="https://www.youtube.com/embed/yL8fu-rWbso?rel=0"
+            title="Liam Waters showreel (outdated)" loading="lazy" frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share;"
             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-      </section>
-
-      <section>
-        <sl-include src="html_includes/career-timeline.html"></sl-include>
       </section>
     </div>
 
