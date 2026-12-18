@@ -1,10 +1,10 @@
 @keyframes slide {
     from {
-        transform: translateX(0%);
+        transform: translate3d(0, 0, 0);
     }
 
     to {
-        transform: translateX(calc(-50% - 1rem));
+        transform: translate3d(calc(-50% - 1rem), 0, 0);
     }
 }
 
@@ -34,7 +34,8 @@
 .icon-carousel-slide {
     display: flex;
     width: max-content;
-    animation: 10s slide infinite linear;
+    animation: 20s slide infinite linear;
+    will-change: transform;
 }
 
 .icon-carousel-slide img {
@@ -42,4 +43,5 @@
     width: min(12vw, 4vh);
     margin: 0 2vw;
     flex-shrink: 0;
+    backface-visibility: hidden;
 }
