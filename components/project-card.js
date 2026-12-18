@@ -29,7 +29,7 @@ class ProjectCard extends HTMLElement {
     });
 
     const title = this.getAttribute('title') || 'Project Title';
-    const image = this.getAttribute('image') || 'images/questionmark.jpeg';
+    const image = this.getAttribute('image') || '';
     const description = this.getAttribute('description') || 'Donec eget ex magna. Interdum et malesuada fames ac ante ipsum primis in faucibus. Pellentesque venenatis dolor imperdiet dolor mattis sagittis magna etiam. ';
     const tagsAttr = this.getAttribute('tags') || '';
     this.tags = tagsAttr.split(',').map(tag => tag.trim().replaceAll(' ', '-').toLowerCase());
@@ -66,9 +66,14 @@ class ProjectCard extends HTMLElement {
             ${tagsHtml}
             </div>
 
-            <div class="image fit"
-              ><img src="${image}" alt="${title}"
-            /></div>
+            <div class="card-cover">
+              ${image
+                ? `<img src="${image}" alt="${title}" loading="lazy" />`
+                : `<div class="card-cover-placeholder" role="img" aria-label="${title} cover">
+                     <span class="placeholder-badge">${ndaAttribute ? 'Under NDA' : 'Coming soon'}</span>
+                     <span class="placeholder-title">${title}</span>
+                   </div>`}
+            </div>
             <p>
               ${description}
             </p>

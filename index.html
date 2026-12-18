@@ -50,16 +50,6 @@
     <!-- Main -->
     <div id="main" class="main-index">
       <!-- Posts -->
-      <section class="showreel-section">
-        <div class="showreel-container">
-          <iframe class="showreel-video" width="560" height="315"
-            src="https://www.youtube.com/embed/yL8fu-rWbso?rel=0&loop=1&controls=0&autoplay=1&mute=1&controls=0"
-            title="YouTube video player" frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share;"
-            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-      </section>
-
       <section>
         <div class="about-me">
           <img src="images/me.jpg" alt="Liam" id="about-me-icon">
@@ -83,7 +73,7 @@
         <sl-include src="skill-carousel.html"></sl-include>
       </section>
 
-      <div class="project-header">
+      <div class="project-header" id="projects">
         <h2 style="justify-self: center; text-align: center; padding-top: 1em">
           Projects
         </h2>
@@ -93,12 +83,6 @@
       </div>
 
       <section class="posts">
-        <project-card nda="true" title="AAA Survival Horror" tags="Unreal Engine, Gameplay Programming, Multiplayer, UI"
-          description="I Contributed to feature development and debugging as part of a multidisciplinary team, 
-             helping design and implement core gameplay elements. 
-            Responsibilities included end-to-end development from initial design through implementation and testing as well as focused work on specific components."
-          image="images/questionmark.jpeg" project-id="aaa-survival-horror"></project-card>
-
         <project-card title="Wardogs"
           tags="Unreal Engine, Gameplay Programming, Tooling, Multiplayer, UI" description="In this project, I collaborated with a specialized team of programmers to develop a major feature, 
             taking ownership of several key subsections across both gameplay and tooling. 
@@ -116,6 +100,12 @@
              My role involved bug-fixing and console development, where I've covered the full breadth of the development cycle. 
              This included platform specific development (EOS, PS5, Xbox), performance optimisation and multiplayer networking. " image="images/pws2_splash.jpg"
           project-id="simulation-title"></project-card>
+
+        <project-card nda="true" title="AAA Survival Horror" tags="Unreal Engine, Gameplay Programming, Multiplayer, UI"
+          description="I Contributed to feature development and debugging as part of a multidisciplinary team, 
+             helping design and implement core gameplay elements. 
+            Responsibilities included end-to-end development from initial design through implementation and testing as well as focused work on specific components."
+          project-id="aaa-survival-horror"></project-card>
 
         <project-card title="Monster Ranger" tags="Unity, Gameplay Programming, AI, Solo"
           description="University indie development project to produce a vertical slice of a game, here I was inspired by monster hunter but with a twist
@@ -147,6 +137,17 @@
           " image="images/prototypes.jpg" extra-button="Read More" project-id="prototypes"></project-card>
        -->
 
+      </section>
+
+      <section class="showreel-section">
+        <p class="showreel-note">Please note: this showreel is outdated and doesn't include my most recent work.</p>
+        <div class="showreel-container">
+          <iframe class="showreel-video" width="560" height="315"
+            src="https://www.youtube.com/embed/yL8fu-rWbso?rel=0&loop=1&controls=0&autoplay=1&mute=1&controls=0"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share;"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
       </section>
 
       <section>

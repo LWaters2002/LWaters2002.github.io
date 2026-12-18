@@ -76,7 +76,6 @@ project-card.hidden {
     display: flex;
     font-size: SMALL;
     flex-wrap: wrap;
-    overflow-x: auto;
 }
 
 #read-more-box {
@@ -117,6 +116,9 @@ sl-badge {
 
 sl-badge::part(base) {
     border-radius: 8px;
+    border: none;
+    padding: 0.2em 0.6em;
+    line-height: 1.4;
 }
 
 /* Assign colors to each badge by ID */
