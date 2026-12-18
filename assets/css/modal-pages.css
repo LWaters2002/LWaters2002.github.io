@@ -1,5 +1,9 @@
 .project-head-section {
-    line-height: 0px;
+    width: 100%;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 1.5rem 0 1rem;
+    border-bottom: 1px solid var(--modal-rule, #e6e0d8);
 
     h2 {
         margin: 0;
@@ -9,6 +13,26 @@
     h3 {
         margin: 0;
         color: rgb(87, 87, 87);
+    }
+
+    h4 {
+        margin: 0;
+        text-align: left;
+        text-transform: none;
+        letter-spacing: normal;
+        font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+        line-height: 1.2;
+        color: var(--modal-ink, #2a2622);
+    }
+
+    h4::before {
+        content: "";
+        display: block;
+        width: 3rem;
+        height: 4px;
+        margin-bottom: 1rem;
+        border-radius: 2px;
+        background: var(--modal-accent, #c2552b);
     }
 }
 
@@ -131,40 +155,97 @@
 }
 
 .modal-writing {
-    padding-top: 1em;
+    padding-top: 1.5em;
     padding-bottom: 2em;
-    font-size: large;
-    width: 80%;
-    line-height: normal;
+    font-size: 1.1rem;
+    width: 100%;
+    max-width: 44rem;
+    line-height: 1.75;
+    color: var(--modal-ink, #2a2622);
 
     @media screen and (max-width: 736px) {
-        width: 95%;
+        font-size: 1rem;
     }
 }
 
 .modal-writing {
-    ul {
-        margin-bottom: 1.5em;
+    p {
+        margin: 0 0 1.2em;
+        text-align: left;
+    }
+
+    ul, ol {
+        margin: 0 0 1.5em;
+        padding-left: 1.4em;
+    }
+
+    li {
+        margin-bottom: 0.5em;
+        padding-left: 0.2em;
+    }
+
+    li::marker {
+        color: var(--modal-accent, #c2552b);
+    }
+
+    li > br,
+    ul > br {
+        display: none;
     }
 
     h5 {
-        margin-top: 1.5em;
+        margin: 2.2em 0 0.7em;
+        padding-bottom: 0.4em;
+        font-size: 1.35rem !important;
+        text-transform: none;
+        letter-spacing: normal;
+        color: var(--modal-ink, #2a2622);
+        border-bottom: 2px solid var(--modal-rule, #e6e0d8);
+    }
+
+    h5:first-child {
+        margin-top: 0;
+    }
+
+    a {
+        color: var(--modal-accent, #c2552b);
+        text-decoration: none;
+        border-bottom: 1px solid currentColor;
+    }
+
+    a:hover {
+        opacity: 0.8;
+    }
+
+    strong {
+        color: var(--modal-ink, #2a2622);
+    }
+
+    code {
+        font-size: 0.9em;
+        padding: 0.1em 0.35em;
+        border-radius: 4px;
+        background: #efe9e1;
+        color: #8a3a1a;
     }
 
     pre {
-        font-size: 0.7em;
-        line-height: 1.5;
+        font-size: 0.8em;
+        line-height: 1.55;
         overflow-x: auto;
-        padding: 1em;
-        border-radius: 8px;
-        background-color: rgba(0, 0, 0, 0.05);
-        border: 1px solid grey;
+        padding: 1.1em 1.3em;
+        margin: 0 0 1.5em;
+        border-radius: 10px;
+        background-color: #231f1c;
+        color: #f1e9df;
+        border: none;
         white-space: pre;
     }
 
     pre code {
         padding: 0;
         background: none;
+        color: inherit;
         border: none;
     }
 }
